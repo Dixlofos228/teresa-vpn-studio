@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Teresa VPN Studio. Редактор вертикальных видео.">
+  <title>Teresa VPN Studio — редактор вертикальных видео</title>
+  <link rel="icon" href="/media/studio-icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/desktop.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <button class="brand" data-action="studio" aria-label="Teresa VPN Studio, открыть редактор"><img class="brand-mark" src="/media/studio-icon.png" alt=""><span class="brand-name">Teresa VPN<small>STUDIO</small></span></button>
+      <a class="brand-telegram" href="https://t.me/TeresaVPN_bot" aria-label="Telegram, @TeresaVPN_bot">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="12" fill="#2aabee"/>
+          <path fill="#fff" d="M5.6 11.5 18 6.7c.6-.2 1 .1.8.8l-2.1 10.1c-.2.7-.6.9-1.1.5l-3.3-2.4-1.6 1.5c-.2.2-.3.3-.6.3l.3-3.4 6-5.4c.3-.2-.1-.3-.4-.1l-7.5 4.7-3.2-1c-.7-.2-.7-.6.3-.8Z"/>
+        </svg>
+        <span>@TeresaVPN_bot</span>
+      </a>
+    </div>
+    <span class="top-divider"></span>
+    <div class="project-heading"><button id="rename-project" class="project-name" data-action="rename" title="Переименовать проект"></button><span class="save-label"><span></span> <span id="save-status">Сохранено</span></span></div>
+    <div class="top-actions">
+      <button class="button import-link" data-action="quick-import" title="Вставить ссылку из буфера (Ctrl+V)" aria-label="Импорт по ссылке"><i data-icon="link"></i><span>Импорт по ссылке</span></button>
+      <button class="button top-publish" data-action="publish"><i data-icon="send"></i><span>Публикации</span></button>
+      <button class="button primary" data-action="export" aria-label="Экспорт" title="Экспорт"><i data-icon="download"></i><span>Экспорт</span></button>
+    </div>
+  </header>
+  <nav class="rail" aria-label="Инструменты">
+    <div class="rail-tools" id="rail-tools"></div>
+    <div class="rail-bottom"><button class="rail-button projects-button" data-action="projects"><i data-icon="folder"></i><span>Проекты</span></button>
+      <button class="rail-button about-button" data-action="studio-about" aria-label="О Teresa VPN Studio"><i data-icon="info"></i><span>О студии</span></button></div>
+  </nav>
+  <main class="workspace" id="workspace">
+    <section class="canvas-area" aria-labelledby="preview-title">
+      <header class="canvas-bar">
+        <div class="canvas-title"><i data-icon="monitor"></i><h1 id="preview-title">Предпросмотр</h1></div>
+        <div class="canvas-options"><label class="layer-picker"><i data-icon="layers"></i><select id="spatial-layer" aria-label="Выбрать слой в кадре"><option value="">Слой в кадре</option></select></label><span class="aspect"><i data-icon="phone"></i> 9:16</span><button type="button" class="icon-button safe-button" data-action="safe" aria-label="Показать безопасные зоны" title="Безопасные зоны"><i data-icon="scan"></i></button></div>
+      </header>
+      <div class="canvas-grid" id="canvas-grid">
+        <div class="workframe" id="workframe">
+          <div class="frame-guides" id="frame-guides" aria-hidden="true"></div>
+          <div class="phone-preview" id="phone-preview" tabindex="0" aria-label="Просмотр вертикального ролика">
+            <canvas id="output-frame" width="540" height="960" aria-label="Кадр проекта"></canvas>
+            <div id="selection-box" hidden aria-hidden="true"><span id="selection-name"></span>
+              <b data-corner="nw"></b><b data-corner="ne"></b><b data-corner="sw"></b><b data-corner="se"></b></div>
+            <div class="media-bin" hidden><img id="demo-image" alt=""><video id="main-video" playsinline preload="auto"></video>
+            <video id="secondary-video" muted playsinline preload="auto"></video><img id="secondary-image" alt="">
+            <video id="webcam-video" muted playsinline preload="auto"></video><video id="banner-video" muted playsinline preload="auto"></video><img id="banner-image" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="player">
+        <div class="player-left"><button class="icon-button" data-action="seek-start" title="В начало" aria-label="В начало"><i data-icon="skip-back"></i></button><button class="icon-button play" id="play-button" data-action="play" aria-label="Воспроизвести"><i data-icon="play"></i></button><button class="icon-button" data-action="seek-end" title="В конец" aria-label="В конец"><i data-icon="skip-forward"></i></button><span id="time-display" class="time-display"></span></div>
+        <div class="player-right"><button class="icon-button" id="mute-button" data-action="mute" aria-label="Выключить звук" title="Звук"><i data-icon="volume"></i></button><button class="icon-button" data-action="fullscreen" aria-label="На весь экран" title="На весь экран"><i data-icon="maximize"></i></button></div>
+      </div>
+    </section>
+    <section class="timeline" aria-labelledby="timeline-title">
+      <header class="timeline-head"><div class="canvas-title"><button type="button" class="fold-timeline" title="Свернуть или раскрыть таймлайн" aria-expanded="true" data-action="toggle-timeline"><i data-icon="timeline"></i><span id="timeline-title">Таймлайн</span><b aria-hidden="true">⌄</b></button><span id="track-selection" class="track-selection" hidden></span></div><div class="timeline-options">
+        <button class="icon-button" data-action="undo" aria-label="Отменить правку" title="Отменить правку"><i data-icon="undo"></i></button>
+        <button class="icon-button" data-action="redo" aria-label="Повторить правку" title="Повторить правку"><i data-icon="redo"></i></button>
+        <button class="icon-button" data-action="snap" aria-label="Привязка таймлайна" title="Привязка к курсору и границам" aria-pressed="true"><i data-icon="magnet"></i></button>
+        <span class="tools-divider"></span><button class="icon-button" data-action="zoom-out" aria-label="Уменьшить масштаб"><i data-icon="minus"></i></button><span id="timeline-zoom">100%</span><button class="icon-button" data-action="zoom-in" aria-label="Увеличить масштаб"><i data-icon="plus"></i></button></div></header>
+      <div class="timeline-body"><div class="track-labels" id="track-labels"></div><div class="timeline-scroll" id="timeline-scroll"><div class="timeline-content" id="timeline-content"><div class="ruler" id="ruler"></div><div id="track-clips"></div><div class="playhead" id="playhead" aria-hidden="true"></div></div></div></div>
+    </section>
+  </main>
+  <aside class="inspector" id="inspector" aria-label="Настройки"></aside>
+  <section id="secondary-page" class="secondary-page" hidden></section>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input type="file" id="media-picker" hidden>
+  <input type="file" id="project-picker" accept=".sdvig,application/json" hidden>
+  <input type="file" id="srt-picker" accept=".srt,.vtt,text/plain" hidden>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

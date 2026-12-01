@@ -1,0 +1,16 @@
+{
+  "name": "sdvig-studio",
+  "productName": "Teresa VPN Studio",
+  "version": "3.6.12",
+  "private": true,
+  "description": "Настольная студия вертикальных видео",
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  },
+  "type": "module"
+}

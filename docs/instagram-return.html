@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Возврат в Teresa VPN Studio</title>
+<style>
+  :root { color-scheme: dark; font: 17px/1.5 system-ui,sans-serif; background: #080808; color: #f7f7f7 }
+  main { max-width: 30em; margin: 16vh auto; padding: 1.5em }
+  a { color: inherit }
+</style>
+<main>
+  <h1>Teresa VPN Studio</h1>
+  <p id="status">Откройте раздел «Публикации» в студии и нажмите кнопку входа.</p>
+  <a id="back" hidden>Вернуться в студию</a>
+  <noscript>Включите JavaScript или скопируйте адрес этой страницы в окно подключения студии.</noscript>
+</main>
+<script>
+  const query = new URLSearchParams(location.search);
+  if (query.get('state') && (query.get('code') || query.get('error'))) {
+    const local = new URL('http://127.0.0.1:8765/api/publish/callback/instagram');
+    for (const name of ['state', 'code', 'error']) {
+      if (query.has(name)) local.searchParams.set(name, query.get(name));
+    }
+    const back = document.querySelector('#back');
+    back.href = local.href;
+    back.hidden = false;
+    document.querySelector('#status').textContent = 'Завершаем подключение. Оставьте настольную студию открытой.';
+    location.replace(local.href);
+  }
+</script>
+</html>
